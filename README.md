@@ -1,18 +1,15 @@
 # Hasan Rayhan Rabbe · Engineering portfolio
 
-**[Visit the website](https://hrr-lab.github.io/)** · [GitHub profile](https://github.com/HRR-Lab) · [LinkedIn](https://www.linkedin.com/in/hasan-rayhan-rabbe/)
+[Visit the portfolio](https://hrr-lab.github.io/) · [LinkedIn highlights](https://hrr-lab.github.io/#updates) · [GitHub](https://github.com/HRR-Lab)
 
-Electrical and Electronic Engineering at United International University, Dhaka.
+## Projects
 
-| Interactive example | Source and verification |
-| --- | --- |
-| [EMG filter lab](https://hrr-lab.github.io/emg.html) | [FIR model and tests](https://github.com/HRR-Lab/emg-filter-lab) |
-| [Solar charging lab](https://hrr-lab.github.io/solar.html) | [Energy balance and tests](https://github.com/HRR-Lab/solar-charging-lab) |
+- [EMG filter design](https://hrr-lab.github.io/#lab) · Compare the effect of test frequency on a Kaiser FIR filter. The [standalone FIR lab](https://github.com/HRR-Lab/emg-filter-lab) uses a different window and lets you change the cutoff.
+- [Sequential tail lights](https://hrr-lab.github.io/#logic) · Step through the seven-state controller developed with Sabbir Ahmed.
+- [CMOS gate layout](https://hrr-lab.github.io/#cmos) · Inverter, NAND and NOR layout and physical verification.
+- [Residential power distribution](https://hrr-lab.github.io/#building) · Electrical planning for six storeys.
+- [Solar charging](https://hrr-lab.github.io/solar.html) · Explore a simplified [energy model](https://github.com/HRR-Lab/solar-charging-lab).
 
 ## Local preview
 
-Open `index.html` in a browser. The homepage waveform is an illustration. Each lab runs a separate numerical model using illustrative inputs.
-
-## Updating the site
-
-GitHub Pages serves the root of the main branch. After testing a lab, copy its standalone index.html to the matching emg.html or solar.html here. Keep all three HTML files together for offline navigation.
+Keep all files together and open index.html. GitHub Pages serves the root of main. LinkedIn highlights are manually curated summaries. The font licenses for Manrope and JetBrains Mono are included.
