@@ -23,11 +23,14 @@ svg{display:block;max-width:100%;margin:24px 0 14px}
 .bottom{padding:22px 0;margin-top:30px;border-top:1px solid #273444;font-size:16px}
 footer{padding:0;margin:0;font-size:14px;color:#a7b9ca;border:0}
 @media(max-width:560px){body{font-size:16px}.top{font-size:14px}.tools{gap:6px}.tools a{font-size:14px}svg text{font-size:26px}form label{min-width:70px}#result{font-size:15px;padding:10px}.bottom{align-items:start;flex-direction:column}}
+
+details{margin-top:16px;color:#b6c7d9;font-size:15px}summary{cursor:pointer;padding:8px 0}
+textarea{margin-top:8px;border:1px solid #365069;display:block;width:100%;border-radius:8px;background:#08121d;color:#e8f1f9;font:14px/1.6 monospace;padding:12px;resize:vertical}
 </style></head><body>
 <header class="top"><a href="https://hrr-lab.github.io/#work">← HRR / Portfolio</a><a href="https://github.com/HRR-Lab/cmos-gate-lab">Source and tests ↗</a></header>
 <div class="eyebrow">Lab 03 / Microelectronics</div><h1>CMOS gate lab</h1><p>Change the inputs and load capacitance to see which transistor paths conduct and how the output settles.</p><section><form onsubmit="return false"><label>Gate <select id="gate"><option>NAND</option><option>NOR</option><option>INV</option></select></label><label>A <select id="a"><option>1</option><option>0</option></select></label><label>B <select id="b"><option>1</option><option>0</option></select></label><label for="load">Load capacitance <output id="cap" for="load"></output><input type="range" id="load" min="5" max="100" step="5" value="20"></label><button type="button" id="reset">Reset</button></form>
 <svg viewBox="0 0 750 252" role="img" aria-label="CMOS gate lab simulation" id="graph"></svg>
-<output id="result" aria-live="polite"></output><div class="tools"><a id="export" download="cmos-gate-lab.csv">Download CSV ↓</a></div></section><h2>Model assumptions</h2><p>The gold marker shows the half-voltage crossing. The time axis adjusts to show five time constants. Each trace starts at the opposite rail. The idealized model assumes 1 V and 1 kΩ per conducting transistor. A plus sign indicates series connections and ∥ indicates parallel paths. This example does not predict 45 nm timing.</p>
+<output id="result" aria-live="polite"></output><div class="tools"><a id="export" download="cmos-gate-lab.csv">Download CSV ↓</a></div><details><summary>View or copy CSV data</summary><textarea id="rawData" rows="6" aria-label="CSV results" readonly spellcheck="false"></textarea></details></section><h2>Model assumptions</h2><p>The gold marker shows the half-voltage crossing. The time axis adjusts to show five time constants. Each trace starts at the opposite rail. The idealized model assumes 1 V and 1 kΩ per conducting transistor. A plus sign indicates series connections and ∥ indicates parallel paths. This example does not predict 45 nm timing.</p>
 <nav class="bottom" aria-label="Browse simulations"><a href="https://hrr-lab.github.io/taillight-fsm.html">← Sequential tail lights</a><a href="https://hrr-lab.github.io/residential-load-lab.html">Residential demand →</a></nav>
 <footer>Hasan Rayhan Rabbe · Educational simulation</footer>
 <script>
@@ -82,7 +85,16 @@ function draw(){
   const rows = [['gate','A','B','load_fF','time_ps','output_V']];
   for(let n=0;n<=640;n++) rows.push([gate,$('a').value,gate==='INV'?'':$('b').value,load,n*duration/640,m.voltage(n*duration/640)]);
   const data = rows.map(row => row.join(',')).join('\r\n');
-  document.querySelector('#export').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(data);
+  const raw = document.querySelector('#rawData');
+  raw.value = data;
+  raw.onfocus = () => raw.select();
+  const link = document.querySelector('#export');
+  if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+    if (link.href && link.href.startsWith('blob:')) URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(new Blob([data], {type:'text/csv;charset=utf-8'}));
+  } else {
+    link.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(data);
+  }
 
 }
 function reset(){$('gate').value='NAND';$('a').value=$('b').value='1';$('load').value=20;draw()}
