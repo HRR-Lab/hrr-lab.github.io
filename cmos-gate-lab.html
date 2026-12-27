@@ -4,11 +4,32 @@
 *{box-sizing:border-box}body{background:#08151d;color:#eff8fc;font:17px/1.6 system-ui,sans-serif;margin:auto;max-width:920px;padding:4vw 5vw 50px}
 nav,form{display:flex;align-items:center;gap:15px;flex-wrap:wrap}nav{justify-content:space-between}a,output{color:#62efce}h1{font-size:clamp(36px,6vw,60px);letter-spacing:-.05em;line-height:1.1;margin:52px 0 12px}p{color:#bdd0db;max-width:70ch}
 section{border:1px solid #345061;background:#0d222e;border-radius:16px;padding:clamp(16px,3vw,36px);margin-top:32px}button,select{background:#142e3c;color:white;font:inherit;border:1px solid #688399;padding:7px 14px;border-radius:6px;cursor:pointer}#step{background:#62efce;color:#061c20}select:disabled{opacity:.5}input{display:block;accent-color:#62efce;width:100%}svg{width:100%;margin:24px 0 8px;display:block}text{font:22px monospace;fill:#deebf2}#result{font-weight:600;display:block}footer{border-top:1px solid #345061;margin-top:32px;padding-top:18px;color:#a4bac6;font-size:14px}
-</style></head><body><nav><a href="https://hrr-lab.github.io/">← Hasan Rayhan Rabbe</a><a href="https://github.com/HRR-Lab/cmos-gate-lab">Source and tests ↗</a></nav>
-<h1>CMOS gate lab</h1><p>Change the inputs and load capacitance to see which transistor paths conduct and how the output settles.</p><section><form onsubmit="return false"><label>Gate <select id="gate"><option>NAND</option><option>NOR</option><option>INV</option></select></label><label>A <select id="a"><option>1</option><option>0</option></select></label><label>B <select id="b"><option>1</option><option>0</option></select></label><label>Load <output id="cap"></output><input type="range" id="load" min="5" max="100" step="5" value="20"></label><button type="button" id="reset">Reset</button></form>
+
+:root{color-scheme:dark;--accent:#58eadc;background:#080e16}
+body{background:transparent;color:#f2f7ff;font:17px/1.6 system-ui,sans-serif;max-width:990px;padding:0 clamp(16px,5vw,56px) 60px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+.top,.bottom,.tools{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.top{padding:22px 0;border-bottom:1px solid #273444;font-size:15px}.top a:first-child{color:#edf7ff;font-weight:700}
+.eyebrow{color:var(--accent);font:14px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase;margin:36px 0 8px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:0 0 16px;letter-spacing:-.05em}
+p{color:#b6c7d9;max-width:72ch}h2{font-size:23px;margin:30px 0 0}
+section{background:#0d1621;margin:26px 0;border:1px solid #293747;border-radius:18px;padding:clamp(16px,3vw,32px)}
+form{gap:16px}form label{flex:auto}select,button{min-height:44px;color:#dcf3fa;background:#142332;border:1px solid #445568;border-radius:8px;padding:8px 13px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}input[type=range]{accent-color:var(--accent);min-height:32px;max-width:100%}
+:focus-visible{outline:3px solid #fdd28d;outline-offset:4px}
+svg{display:block;max-width:100%;margin:24px 0 14px}
+#result{display:block;color:#d9f9f4;background:#11272e;border-left:3px solid var(--accent);border-radius:4px;padding:12px 16px;margin:16px 0 4px;font-weight:500;font-variant-numeric:tabular-nums}
+.tools{margin-top:20px}.tools a{display:inline-flex;min-height:44px;align-items:center;border:1px solid #425666;padding:6px 14px;border-radius:8px;font-size:15px}
+.bottom{padding:22px 0;margin-top:30px;border-top:1px solid #273444;font-size:16px}
+footer{padding:0;margin:0;font-size:14px;color:#a7b9ca;border:0}
+@media(max-width:560px){body{font-size:16px}.top{font-size:14px}.tools{gap:6px}.tools a{font-size:14px}svg text{font-size:26px}form label{min-width:70px}#result{font-size:15px;padding:10px}.bottom{align-items:start;flex-direction:column}}
+</style></head><body>
+<header class="top"><a href="https://hrr-lab.github.io/#work">← HRR / Portfolio</a><a href="https://github.com/HRR-Lab/cmos-gate-lab">Source and tests ↗</a></header>
+<div class="eyebrow">Lab 03 / Microelectronics</div><h1>CMOS gate lab</h1><p>Change the inputs and load capacitance to see which transistor paths conduct and how the output settles.</p><section><form onsubmit="return false"><label>Gate <select id="gate"><option>NAND</option><option>NOR</option><option>INV</option></select></label><label>A <select id="a"><option>1</option><option>0</option></select></label><label>B <select id="b"><option>1</option><option>0</option></select></label><label for="load">Load capacitance <output id="cap" for="load"></output><input type="range" id="load" min="5" max="100" step="5" value="20"></label><button type="button" id="reset">Reset</button></form>
 <svg viewBox="0 0 750 252" role="img" aria-label="CMOS gate lab simulation" id="graph"></svg>
-<output id="result" aria-live="polite"></output></section><h2>Model assumptions</h2><p>Each trace starts at the opposite rail. The idealized model assumes 1 V and 1 kΩ per conducting transistor. A plus sign indicates series connections and ∥ indicates parallel paths. This example does not predict 45 nm timing.</p>
-<footer>HRR Lab · Educational reconstruction · United International University coursework</footer>
+<output id="result" aria-live="polite"></output><div class="tools"><a id="export" download="cmos-gate-lab.csv">Download CSV ↓</a></div></section><h2>Model assumptions</h2><p>The gold marker shows the half-voltage crossing. The time axis adjusts to show five time constants. Each trace starts at the opposite rail. The idealized model assumes 1 V and 1 kΩ per conducting transistor. A plus sign indicates series connections and ∥ indicates parallel paths. This example does not predict 45 nm timing.</p>
+<nav class="bottom" aria-label="Browse simulations"><a href="https://hrr-lab.github.io/taillight-fsm.html">← Sequential tail lights</a><a href="https://hrr-lab.github.io/residential-load-lab.html">Residential demand →</a></nav>
+<footer>Hasan Rayhan Rabbe · Educational simulation</footer>
 <script>
 // Each inner array is a series path. Separate paths are in parallel.
 // P devices conduct on a zero input, N devices on a one.
@@ -48,14 +69,21 @@ function draw(){
   const gate=$('gate').value;
   $('b').disabled=gate==='INV';
   const load=Number($('load').value);
-  $('cap').textContent=load+' fF';
+  $('cap').textContent=load+' fF'; $('load').setAttribute('aria-valuetext',load+' femtofarads');
   const m=transient(gate,Number($('a').value),Number($('b').value),load);
-  const points=Array.from({length:641},(_,i)=>(65+i)+','+(202-170*m.voltage(i))).join(' ');
-  graph.innerHTML=text(4,38,'1 V')+text(4,208,'0 V')+text(65,239,'0 ps')+text(626,239,'640 ps')
+  const duration = Math.ceil(5*m.tau);
+  const crossing = 65+640*m.tau*Math.LN2/duration;
+  const points=Array.from({length:641},(_,i)=>(65+i)+','+(202-170*m.voltage(i*duration/640))).join(' ');
+  graph.innerHTML=text(4,38,'1 V')+text(4,208,'0 V')+text(65,239,'0 ps')+text(610,239,duration+' ps')
     +'<path stroke="#516675" fill="none" d="M65 32V202H705 M65 117H705"/>'
-    +'<polyline stroke="#62efce" stroke-width="4" fill="none" points="'+points+'"/>';
+    +'<polyline stroke="#62efce" stroke-width="4" fill="none" points="'+points+'"/><circle cx="'+crossing+'" cy="117" r="6" fill="#ffcf79"/>';
   const paths=(m.y?m.up:m.down).map(path=>path.join(' + ')).join(' ∥ ');
   result.textContent='Y = '+m.y+' · '+(m.y?'pMOS pull-up':'nMOS pull-down')+' ('+paths+') · 50% at '+(m.tau*Math.LN2).toFixed(2)+' ps';
+  const rows = [['gate','A','B','load_fF','time_ps','output_V']];
+  for(let n=0;n<=640;n++) rows.push([gate,$('a').value,gate==='INV'?'':$('b').value,load,n*duration/640,m.voltage(n*duration/640)]);
+  const data = rows.map(row => row.join(',')).join('\r\n');
+  document.querySelector('#export').href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(data);
+
 }
 function reset(){$('gate').value='NAND';$('a').value=$('b').value='1';$('load').value=20;draw()}
 document.querySelector('form').oninput=draw;
