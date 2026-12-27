@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasan Rayhan Rabbe | Electrical & Electronic Engineering</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071519;color:#eff7f3;font:17px/1.6 Arial,sans-serif}main,header,footer{width:min(1160px,89%);margin:auto}header,nav,footer,.controls,.links{display:flex;align-items:center;gap:26px}header,footer,.controls{justify-content:space-between}header{height:90px;border-bottom:1px solid #294045}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#6effca}header a:first-child strong{font:bold 23px monospace;letter-spacing:-1px}nav,.links{font-size:16px}b,em,small{color:#6effca;font-style:normal}small{font:14px/1.6 monospace;letter-spacing:.075em;text-transform:uppercase}.hero{display:grid;grid-template-columns:49% 51%;align-items:center;padding:8% 0;min-height:590px}h1,h2,h3{line-height:1;letter-spacing:-.055em;margin:22px 0}h1{font-size:clamp(64px,7.6vw,108px)}h2{font-size:clamp(40px,5vw,70px)}p{color:#b5c9c9;max-width:48ch}.hero p{font-size:20px;max-width:37ch}.links{margin-top:32px}.cta{background:#6effca;color:#071519;padding:12px 22px;border-radius:6px;font-weight:bold}.cta:hover{background:white;color:black}figure{margin:0}canvas{width:100%;height:auto;display:block}.controls{border-top:1px solid #365154;padding-top:14px;font:14px monospace;color:#b5c9c9}button{font:inherit;background:none;color:#eef;border:1px solid #486267;padding:8px 13px;border-radius:5px;cursor:pointer}button:hover,button[aria-pressed=true]{color:#6effca;border-color:#6effca}section,footer{border-top:1px solid #304548;padding:58px 0}details{border-top:1px solid #294045;padding:26px 0}summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:8% 1fr auto;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:32px monospace;color:#6effca}details[open] summary:after{content:'−'}h3{font-size:clamp(25px,3vw,42px);margin:10px 0;line-height:1.15}details p{margin:16px 8% 0;max-width:68ch}.split{display:grid;grid-template-columns:42% 58%}footer{flex-wrap:wrap;font-size:16px}footer a{overflow-wrap:anywhere}
+@media(max-width:800px){.hero,.split{display:block}.hero{padding:56px 0}figure{margin:28px auto 0;max-width:520px}nav{gap:16px;font-size:14px}header{height:72px}summary{grid-template-columns:11% 1fr 8%;gap:4px}details p{margin-left:12%;margin-right:0}section,footer{padding:34px 0}.controls{gap:8px;font-size:13px}h1{font-size:clamp(50px,13vw,82px)}.hero p{font-size:18px}.links{gap:18px}small{font-size:12px}}
+</style></head>
+<body><header><a href="#home"><strong>HRR<b>.</b></strong></a><nav><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main id="home"><div class="hero"><div><small>Dhaka &nbsp; / &nbsp; Bangladesh</small><h1>Hasan<br>Rayhan<br><em>Rabbe.</em></h1>
+<p>I study Electrical and Electronic Engineering at United International University. My work explores muscle signals and solar charging systems.</p>
+<div class="links"><a class="cta" href="#work">View projects</a><a href="https://github.com/HRR-Lab">GitHub ↗</a><a href="https://www.linkedin.com/in/hasan-rayhan-rabbe/">LinkedIn ↗</a></div></div>
+<figure><canvas width="1200" height="900" aria-label="Illustrative signal with high-frequency noise. Toggle the filter to isolate the lower frequencies."></canvas><figcaption class="controls"><span id="label" aria-live="polite">Synthetic signal · Raw</span><button aria-pressed="false">Low-pass filter</button></figcaption></figure></div>
+<section id="work"><small>01 / Portfolio</small><h2>Selected projects</h2>
+<details open><summary><b>01</b><div><small>Signal processing · Coursework</small><h3>Filtering muscle signals</h3></div></summary>
+<p>How much memory can a filter save before it changes the shape of a muscle signal? I compared two low-pass filters for electromyography (EMG) data sampled at 2 kHz.</p>
+<p>The 60-tap Kaiser FIR filter preserves the timing relationships between frequencies. The ninth-order Chebyshev Type II IIR filter needs less memory, but its delay varies with frequency.</p></details>
+<details><summary><b>02</b><div><small>Solar energy · Team research proposal</small><h3>Daytime charging in Dhaka</h3></div></summary>
+<p>Could changing when electric three-wheelers charge save as much grid electricity as installing a battery? With Sabbir Ahmed and Nafiur Rahman, I studied a proposed solar garage handling 240 charges per day.</p><p>In our simulation, moving 65 evening visits into daylight matched the annual grid savings of a 500 kWh battery. With more variable sunlight, it took 81 visits.</p></details></section>
+<section class="split" id="about"><div><small>02 / Background</small><h2>About me</h2></div><div><p>My engineering work starts with a design choice. For an EMG filter, I weigh waveform accuracy against memory use. For a solar garage, I look at how a change in drivers’ schedules affects the need for storage.</p><strong>United International University</strong><br>Electrical and Electronic Engineering</div></section>
+<section id="contact"><small>03 / Contact</small><h2>Let’s talk engineering.</h2><p>Have a question about either project or an idea for a collaboration?</p><div class="links"><a class="cta" href="mailto:hasanrayhanrabbe@gmail.com">Email me</a><a href="https://www.linkedin.com/in/hasan-rayhan-rabbe/">LinkedIn ↗</a></div></section></main>
+<footer><a href="mailto:hasanrayhanrabbe@gmail.com">hasanrayhanrabbe@gmail.com</a><a href="#home">Back to top ↑</a></footer>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'),btn=document.querySelector('button');
+function draw(filtered){
+ctx.clearRect(0,0,1200,900);
+for(let x=40;x<1200;x+=40)for(let y=40;y<900;y+=40){ctx.fillStyle='#365257';ctx.fillRect(x,y,2,2)}
+for(let i=0;i<92;i++){
+ctx.beginPath();
+for(let x=0;x<=1200;x+=2){
+const t=x/1200,u=i/91,a=Math.sin(Math.PI*t)**2,
+v=240*Math.sin(12*t+3.6*u)+110*Math.sin(25*t-2*u)+(filtered?0:53*Math.sin(90*t+6*u)+25*Math.sin(165*t-5*u)),
+y=450+a*(v+190*(u-.5))+42*Math.sin(t*7+u);
+ctx.lineTo(x,y)}
+ctx.strokeStyle='hsla('+(162+48*i/91)+',94%,68%,.72)';ctx.lineWidth=1.8;ctx.stroke()}
+}
+draw(false);btn.onclick=()=>{let on=btn.getAttribute('aria-pressed')==='false';btn.setAttribute('aria-pressed',on);document.querySelector('#label').textContent='Synthetic signal · '+(on?'Filtered':'Raw');draw(on)}
+</script></body></html>
