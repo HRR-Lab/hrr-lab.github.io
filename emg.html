@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMG filter lab · HRR Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#08171c;color:#edf8f6;font:17px/1.55 system-ui,sans-serif;margin:0 auto;max-width:960px;padding:4vw 5vw 60px}
+header,nav{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+a,small,output{color:#62f6c5}a{text-underline-offset:5px}small{font:14px monospace;letter-spacing:1px}h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.05em;line-height:1.08;margin:36px 0 16px}
+p{max-width:70ch;color:#bccfd4}section{margin:28px 0;border:1px solid #31464d;border-radius:14px;background:#10242b;padding:clamp(14px,3vw,28px)}
+svg{width:100%;display:block}input{display:block;width:100%;accent-color:#62f6c5;cursor:pointer;margin:18px 0 24px}
+button{background:transparent;border:1px solid #70868b;border-radius:6px;color:white;padding:8px 16px;font:inherit;cursor:pointer}button:hover{color:#62f6c5}
+output{font-weight:600}h2{font-size:21px}footer{border-top:1px solid #31464d;margin-top:36px;padding-top:18px}
+</style></head>
+<body>
+<header><a href="https://hrr-lab.github.io/">← Hasan Rayhan Rabbe</a><small>01 / SIGNAL PROCESSING</small></header>
+<h1>EMG filter lab</h1><p>Move the cutoff to see how a low-pass filter changes three synthetic tones. Try keeping the 60 and 150 Hz components while suppressing 420 Hz.</p>
+<section>
+<nav><label for="control">Low-pass cutoff</label><output id="value" for="control"></output></nav>
+<input id="control" type="range" min="50" max="550" value="250" step="10">
+<svg role="img" aria-label="Input and filtered waveforms over 50 milliseconds" viewBox="0 0 760 280" id="chart"></svg>
+<p id="result" aria-live="polite"></p>
+<nav><button id="reset">Reset</button><a href="https://github.com/HRR-Lab/emg-filter-lab">View source ↗</a></nav>
+</section>
+<h2>How to read the model</h2><p>The model samples at 2 kHz and applies a 61-tap Hann-windowed FIR filter. The plot compensates for its 15 ms delay. This new teaching example uses synthetic tones, not patient data or the original coursework filter.</p>
+<footer><small>HRR LAB &nbsp; / &nbsp; EDUCATIONAL DEMO</small></footer>
+<script>
+// Hann-windowed low-pass FIR, normalized to unit DC gain.
+function kernel(cutoff) {
+  const h = Array.from({length:61}, (_, i) => {
+    const k = i - 30;
+    const ideal = k === 0 ? cutoff / 1000 : Math.sin(Math.PI * cutoff * k / 1000) / (Math.PI * k);
+    return ideal * (0.5 - 0.5 * Math.cos(Math.PI * i / 30));
+  });
+  const sum = h.reduce((a,b) => a+b);
+  return h.map(v => v / sum);
+}
+function signal(n) {
+  const t = Math.PI * n / 1000;
+  return Math.sin(60*t) + 0.45*Math.sin(150*t) + 0.55*Math.sin(420*t);
+}
+function filtered(n, h) {
+  return h.reduce((sum, w, i) => sum + w * signal(n + 30 - i), 0);
+}
+function gain(h, hz) {
+  return Math.abs(h.reduce((sum,w,i) => sum + w*Math.cos(Math.PI*hz*(i-30)/1000),0));
+}
+const slider = document.querySelector('#control');
+const chart = document.querySelector('#chart');
+const result = document.querySelector('#result');
+const value = document.querySelector('#value');
+function render(){
+  const x = Number(slider.value);
+  const h = kernel(x);
+  value.textContent = x + ' Hz';
+  const trace = (fn, color) => {
+    const points = Array.from({length:101}, (_,n) => (16+n*7.25)+','+(140-53*fn(n))).join(' ');
+    return '<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+points+'"/>';
+  };
+  chart.innerHTML = '<path stroke="#415660" d="M16 140H741 M16 75H741 M16 205H741"/>' +
+    trace(signal,'#91a6c0') + trace(n=>filtered(n,h),'#62f6c5') +
+    '<g font-size="23" font-family="sans-serif"><text fill="#91a6c0" x="16" y="26">Input</text><text fill="#62f6c5" x="115" y="26">Filtered</text><text fill="#bccfd4" x="16" y="272">0 ms</text><text fill="#bccfd4" x="669" y="272">50 ms</text></g>';
+  result.textContent = [60,150,420].map(f=>f+' Hz retains '+(gain(h,f)*100).toFixed(1)+'%').join('  ·  ') + ' of input amplitude.';
+}
+slider.oninput = render;
+document.querySelector('#reset').onclick = () => {slider.value = slider.defaultValue; render()};
+render();
+</script></body></html>

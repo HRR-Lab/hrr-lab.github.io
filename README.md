@@ -1,9 +1,18 @@
-# Hasan Rayhan Rabbe
-Electrical and Electronic Engineering · United International University, Dhaka
+# Hasan Rayhan Rabbe · Engineering portfolio
 
-My work explores digital filtering for muscle signals and solar charging for electric three-wheelers.
+**[Visit the website](https://hrr-lab.github.io/)** · [GitHub profile](https://github.com/HRR-Lab) · [LinkedIn](https://www.linkedin.com/in/hasan-rayhan-rabbe/)
 
-- **EMG signal conditioning** — I compared a 60-tap Kaiser FIR filter with a ninth-order Chebyshev Type II IIR filter at a sampling rate of 2 kHz.
-- **Solar charging in Dhaka** — Our research proposal compares daytime charging incentives with battery storage for a simulated three-wheeler garage.
+Electrical and Electronic Engineering at United International University, Dhaka.
 
-[LinkedIn](https://www.linkedin.com/in/hasan-rayhan-rabbe/) · [GitHub](https://github.com/HRR-Lab) · [Email](mailto:hasanrayhanrabbe@gmail.com)
+| Interactive example | Source and verification |
+| --- | --- |
+| [EMG filter lab](https://hrr-lab.github.io/emg.html) | [FIR model and tests](https://github.com/HRR-Lab/emg-filter-lab) |
+| [Solar charging lab](https://hrr-lab.github.io/solar.html) | [Energy balance and tests](https://github.com/HRR-Lab/solar-charging-lab) |
+
+## Local preview
+
+Open `index.html` in a browser. The homepage waveform is an illustration. Each lab runs a separate numerical model using illustrative inputs.
+
+## Updating the site
+
+GitHub Pages serves the root of the main branch. After testing a lab, copy its standalone index.html to the matching emg.html or solar.html here. Keep all three HTML files together for offline navigation.
